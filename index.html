@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speaking · Tom O’Neill</title>
+<meta name="description" content="Talks and panel discussions by Tom O’Neill on AI safety, human factors and cyber security.">
+<meta name="theme-color" content="#fbfcfa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23096260'/%3E%3Cpath d='M6 14v4m5-9v14m5-18v22m5-16v10m5-7v4' stroke='white' stroke-width='2.7' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102e38;--dim:#465e68;--paper:#fbfcfa;--teal:#006b65;--rule:#d4deda;color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 "Segoe UI",system-ui,sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}
+button,a{touch-action:manipulation;cursor:pointer}
+a{color:var(--teal);text-underline-offset:4px}
+button{border:none;background:none;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #146ca9;outline-offset:4px}
+[hidden]{display:none!important}
+svg{display:block;flex-shrink:0}
+.frame{width:min(89%,66rem);margin:auto}
+.row,.brand,.action,.kind,.profile,.meta,.controls,.textbutton{display:flex;align-items:center}
+.row{justify-content:space-between;gap:1rem}
+.brand{font-size:1.36rem;font-weight:660;line-height:1.1;letter-spacing:-.05em;gap:.6rem}
+.brand svg{color:var(--teal)}
+.profile,.textbutton{font-size:.93rem;gap:.45rem;font-weight:580;text-decoration:none}
+.profile{color:var(--dim)}
+.profile:hover,.textbutton:hover,.clear:hover{text-decoration:underline;text-underline-offset:4px}
+header{padding:1.9rem 0 1.6rem;border-bottom:1px solid var(--rule)}
+.hero{position:relative;display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:2rem;padding:clamp(2.3rem,5vw,4.3rem) 0}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(3.3rem,6.8vw,5.4rem)/1.06 Georgia,"Times New Roman",serif;letter-spacing:-.059em}
+h1 em{color:var(--teal);font-weight:normal}
+.hero p{margin-top:1.1rem;line-height:1.55;max-width:31rem;color:var(--dim);font-size:clamp(1.04rem,1.5vw,1.16rem);text-wrap:pretty}
+#sound{width:100%;height:auto}
+.toolbar{gap:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;border-bottom:1.5px solid var(--ink);padding-bottom:.95rem}
+.toolbar h2{font-size:.86rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.controls{gap:1.2rem;flex-wrap:wrap}
+.toggle{display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.93rem}
+.toggle input{height:1.05rem;width:1.05rem;margin:0;accent-color:var(--teal)}
+.choice{position:relative;display:inline-flex;align-items:center}
+.choice svg{pointer-events:none;position:absolute;right:.55rem}
+.choice select{font-size:.94rem;font-weight:600;background:none;appearance:none;border:1px solid transparent;border-radius:5px;cursor:pointer;padding:.4rem 2rem .4rem .6rem}
+.choice select:hover{background:#eef4f1}
+article{display:grid;grid-template-columns:8rem minmax(0,1fr) auto;align-items:start;gap:1.2rem;padding:1.95rem 0 2.05rem;border-bottom:1px solid var(--rule);scroll-margin-top:1rem}
+article:target{box-shadow:-4px 0 var(--teal);padding-left:1rem;background:#f0f8f5}
+article time{line-height:1.7rem;font-size:.97rem;font-weight:590;color:var(--dim);font-variant-numeric:tabular-nums}
+.meta{gap:.6rem .85rem;flex-wrap:wrap;color:var(--dim);font-size:.95rem;line-height:1.35}
+.kind{gap:.38rem;line-height:1.4;white-space:nowrap;padding:.23rem .59rem;border-radius:.37rem;font-weight:630;font-size:.875rem;color:var(--fg);background:var(--bg)}
+.talk{--fg:#274ea2;--bg:#e7eeff}
+.research{--fg:#05625b;--bg:#dcf3ec}
+.panel{--fg:#914014;--bg:#ffeadc}
+.lightning{--fg:#844505;--bg:#fff0ce}
+.poster{--fg:#03645f;--bg:#e0f3ee}
+.keynote{--fg:#652991;--bg:#f1e6fe}
+.industry{--fg:#15506c;--bg:#dceff8}
+.runtime{font-size:.9rem;white-space:nowrap;display:flex;align-items:center;gap:.35rem}
+.related{font-size:.92rem;text-decoration:none;display:inline-block;margin-top:.6rem;font-weight:570}
+.related:hover{text-decoration:underline}
+.workshop{--fg:#6d398d;--bg:#f3e7fb}
+.conference{--fg:#8e345c;--bg:#fae3ef}
+.other{--fg:#385563;--bg:#e6edf1}
+.details{min-width:0;overflow-wrap:anywhere;max-width:44rem}
+article h3{font-size:clamp(1.26rem,2.15vw,1.57rem);line-height:1.23;letter-spacing:-.033em;margin:.62rem 0 0;font-weight:640;text-wrap:pretty}
+article h3 a{color:inherit;text-decoration:none}
+article h3 a:hover{text-decoration:underline;text-decoration-thickness:1px}
+.summary{margin:.56rem 0 0;font-size:1rem;line-height:1.55;color:var(--dim);text-wrap:pretty}
+.action{border:1px solid #bcccce;border-radius:.46rem;line-height:1.3;min-height:2.55rem;justify-content:center;gap:.52rem;padding:.64rem .9rem;font-size:.91rem;font-weight:610;text-decoration:none;white-space:nowrap;color:var(--ink)}
+.action:hover{background:#edf4f3;border-color:#819e9b}
+.action.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+.action.main:hover{background:var(--teal);border-color:var(--teal)}
+.action.video svg{color:#c43834}
+.right{align-self:center;justify-self:end;display:flex;flex-direction:column;align-items:end;gap:.65rem}
+.clear{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+#empty{padding:2.4rem 0;display:flex;flex-wrap:wrap;gap:1rem}
+footer{color:var(--dim);padding:1.8rem 0 2.4rem;font-size:.92rem}
+footer a{color:inherit}
+.local{background:#eaf1ef;font-size:.9rem;color:#244b4c}
+.local .row{padding:.65rem 0;gap:.5rem}
+.local button{font-size:.9rem;white-space:nowrap;min-height:2rem}
+dialog{border:1px solid #d0ded9;padding:0;color:var(--ink);border-radius:1rem;box-shadow:0 15px 80px #102e3830;width:min(92%,40rem);max-height:88dvh}
+dialog::backdrop{background:#0e293c57}
+.sheet{padding:clamp(1rem,4vw,1.85rem)}
+.sheet h2{font-weight:650;letter-spacing:-.03em;font-size:1.45rem}
+.sheet p{margin:.7rem 0 1rem;color:var(--dim);font-size:.94rem}
+.sheet .close{padding:.42rem}
+.sheet .row{gap:.65rem}
+.sheet label{display:block;font-weight:600;font-size:.93rem;margin:.78rem 0 .3rem;flex:1;min-width:0}
+.sheet input,.sheet select,.sheet textarea{display:block;width:100%;border:1px solid #a9bcbc;border-radius:.4rem;margin-top:.28rem;background:#fff;min-height:2.6rem;padding:.48rem .65rem;font-size:1rem;font-weight:400}
+.sheet textarea{resize:vertical}
+.sheet .editline{padding:.85rem 0;border-top:1px solid var(--rule);font-size:.94rem;overflow-wrap:anywhere}
+.sheet .editline span{display:block;color:var(--dim);font-size:.87rem}
+.sheet .editline button,.remove{padding:.5rem .2rem;color:var(--teal);font-weight:600}
+.sheet .actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.3rem}
+.sheet .remove{margin-right:auto;color:#962f26}
+.sheet .danger{background:#962f26;border-color:#962f26}
+.sheet .notice{font-size:.88rem;margin-bottom:0}
+.muted{font-weight:400;color:var(--dim)}
+@media(max-width:900px){
+  article{grid-template-columns:7.1rem minmax(0,1fr);gap:.9rem}
+  .right{grid-column:2;justify-self:start;align-items:start}
+  .hero{grid-template-columns:1.35fr 1fr;gap:1rem}
+}
+@media(max-width:660px){
+  .frame{width:89%}
+  header{padding:1.3rem 0}
+  .brand{font-size:1.12rem;gap:.4rem;white-space:nowrap}
+  .brand svg{width:1.65rem}
+  .profile{font-size:.875rem}
+  .profile svg{display:none}
+  .profile{text-align:right}
+  .hero{display:flex;flex-direction:column;align-items:stretch;padding:2rem 0 1.6rem;gap:.7rem}
+  h1{font-size:clamp(2.65rem,11.5vw,4.3rem)}
+  .hero p{margin-top:.8rem}
+  #sound{width:100%;height:4.6rem}
+  .toolbar{gap:.2rem .65rem;padding-bottom:.62rem}
+  .toolbar h2{font-size:.77rem}
+  .controls{gap:.2rem .65rem;flex-wrap:wrap;justify-content:space-between;width:100%}
+  .choice select,.toggle{font-size:.87rem}
+  .choice select{max-width:45vw;text-overflow:ellipsis;padding-left:0}
+  .toolbar h2{margin-bottom:.3rem}
+  .toggle{min-height:2.5rem}
+  article{padding:1.5rem 0;display:flex;flex-direction:column;gap:.55rem}
+  time{font-size:.95rem}
+  .right{align-self:flex-start;margin-top:.5rem}
+  .meta{font-size:.91rem;gap:.5rem}
+  .local{font-size:.82rem}
+  .local .row{padding:.45rem 0}
+  .sheet .row.pair{flex-wrap:wrap;gap:0 .7rem}
+  .sheet .pair label{min-width:8.6rem}
+  .sheet .pair label:last-child{flex-grow:2}
+  footer.row{flex-wrap:wrap}
+}
+@media print{
+  .local,.controls,footer,dialog,#sound{display:none!important}
+  .hero{display:block;padding:1rem 0}
+  .hero p{max-width:none}
+  article{break-inside:avoid;padding:.85rem 0}
+  .frame{width:100%}
+  h1{font-size:2.6rem}
+  article h3{font-size:1.12rem}
+}
+</style>
+</head>
+<body>
+<aside id="local" class="local" hidden>
+  <div class="frame row">
+    <span id="state">Local copy</span>
+    <button id="manage" class="textbutton"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 16 13-13 4 4-13 13-5 1zM14 6l4 4"/></svg>Edit talks</button>
+  </div>
+</aside>
+<div class="frame" id="top">
+  <header class="row">
+    <div class="brand">
+      <svg viewBox="0 0 34 32" width="34" height="32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" aria-hidden="true"><path d="M3 14v4M10 8v16M17 3v26M24 10v12M31 14v4"/></svg>
+      Tom O’Neill
+    </div>
+    <a class="profile" href="https://www.cs.york.ac.uk/people/?group=csp&amp;username=toneill">
+      <svg viewBox="0 0 24 24" fill="none" width="19" height="19" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65" aria-hidden="true"><path d="m2 8 10-5 10 5v1H2zM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20"/></svg>
+      University of York
+    </a>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <h1 id="title">Talks <em>&amp;</em> panels</h1>
+        <p>I’m a PhD researcher at the University of York. I speak about AI safety, human factors in air traffic control and cyber security.</p>
+      </div>
+      <svg id="sound" aria-hidden="true" viewBox="0 0 480 194" preserveAspectRatio="none"><path d="M1 101 C85 104 86 -57 179 78 S307 196 380 88 Q431 132 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 103.08 86 -50.2 179 79.8 S307 186.28 380 88.64 Q431 129.96 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 102.16 86 -43.4 179 81.6 S307 176.56 380 89.28 Q431 127.92 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 101.24 86 -36.6 179 83.4 S307 166.84 380 89.92 Q431 125.88 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 100.32 86 -29.8 179 85.2 S307 157.12 380 90.56 Q431 123.84 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 99.4 86 -23 179 87 S307 147.4 380 91.2 Q431 121.8 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 98.48 86 -16.200000000000003 179 88.8 S307 137.68 380 91.84 Q431 119.76 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 97.56 86 -9.399999999999999 179 90.6 S307 127.96 380 92.48 Q431 117.72 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 96.64 86 -2.6000000000000014 179 92.4 S307 118.24 380 93.12 Q431 115.68 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 95.72 86 4.199999999999996 179 94.2 S307 108.52000000000001 380 93.76 Q431 113.64 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 94.8 86 11 179 96 S307 98.8 380 94.4 Q431 111.6 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 93.88 86 17.799999999999997 179 97.8 S307 89.08 380 95.04 Q431 109.56 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 92.96000000000001 86 24.599999999999994 179 99.6 S307 79.36 380 95.68 Q431 107.52 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 92.03999999999999 86 31.400000000000006 179 101.4 S307 69.64 380 96.32 Q431 105.48 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 91.12 86 38.2 179 103.2 S307 59.91999999999999 380 96.96000000000001 Q431 103.44 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 90.2 86 45 179 105 S307 50.20000000000002 380 97.6 Q431 101.4 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 89.28 86 51.8 179 106.8 S307 40.47999999999999 380 98.24 Q431 99.36 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 88.36 86 58.60000000000001 179 108.6 S307 30.75999999999999 380 98.88 Q431 97.32 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 87.44 86 65.39999999999999 179 110.4 S307 21.04000000000002 380 99.52 Q431 95.28 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 86.52 86 72.19999999999999 179 112.2 S307 11.319999999999993 380 100.16 Q431 93.24000000000001 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 85.6 86 79 179 114 S307 1.5999999999999943 380 100.8 Q431 91.19999999999999 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 84.68 86 85.79999999999998 179 115.8 S307 -8.120000000000005 380 101.44 Q431 89.16 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 83.76 86 92.6 179 117.6 S307 -17.840000000000003 380 102.08 Q431 87.12 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 82.84 86 99.4 179 119.4 S307 -27.560000000000002 380 102.72 Q431 85.08 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 81.92 86 106.19999999999999 179 121.19999999999999 S307 -37.28 380 103.36 Q431 83.03999999999999 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 81 86 113 179 123 S307 -47 380 104 Q431 81 479 98" stroke="#167e82" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 103 103 220 188 107 S282 -98 354 84 Q413 183 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 104.17391304347827 103 213.95652173913044 188 105.56521739130434 S282 -87.91304347826087 354 85.8695652173913 Q413 178.91304347826087 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 105.34782608695652 103 207.91304347826087 188 104.1304347826087 S282 -77.82608695652173 354 87.73913043478261 Q413 174.82608695652175 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 106.52173913043478 103 201.8695652173913 188 102.69565217391305 S282 -67.73913043478261 354 89.6086956521739 Q413 170.73913043478262 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 107.69565217391305 103 195.82608695652175 188 101.26086956521739 S282 -57.65217391304348 354 91.47826086956522 Q413 166.65217391304347 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 108.8695652173913 103 189.7826086956522 188 99.82608695652173 S282 -47.56521739130435 354 93.34782608695652 Q413 162.56521739130434 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 110.04347826086956 103 183.73913043478262 188 98.3913043478261 S282 -37.47826086956522 354 95.21739130434783 Q413 158.47826086956522 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 111.21739130434783 103 177.69565217391303 188 96.95652173913044 S282 -27.39130434782608 354 97.08695652173913 Q413 154.3913043478261 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 112.3913043478261 103 171.65217391304347 188 95.52173913043478 S282 -17.304347826086953 354 98.95652173913044 Q413 150.30434782608697 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 113.56521739130434 103 165.6086956521739 188 94.08695652173913 S282 -7.217391304347828 354 100.82608695652173 Q413 146.2173913043478 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 114.73913043478261 103 159.56521739130434 188 92.65217391304348 S282 2.8695652173912976 354 102.69565217391305 Q413 142.1304347826087 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 115.91304347826087 103 153.52173913043478 188 91.21739130434783 S282 12.956521739130437 354 104.56521739130434 Q413 138.04347826086956 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 117.08695652173913 103 147.47826086956522 188 89.78260869565217 S282 23.043478260869563 354 106.43478260869566 Q413 133.95652173913044 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 118.26086956521739 103 141.43478260869566 188 88.34782608695653 S282 33.13043478260869 354 108.30434782608695 Q413 129.8695652173913 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 119.43478260869566 103 135.39130434782606 188 86.91304347826087 S282 43.21739130434784 354 110.17391304347827 Q413 125.78260869565217 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 120.6086956521739 103 129.3478260869565 188 85.47826086956522 S282 53.30434782608697 354 112.04347826086956 Q413 121.69565217391303 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 121.78260869565217 103 123.30434782608695 188 84.04347826086956 S282 63.39130434782609 354 113.91304347826087 Q413 117.60869565217392 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 122.95652173913044 103 117.2608695652174 188 82.6086956521739 S282 73.47826086956522 354 115.78260869565217 Q413 113.52173913043478 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 124.13043478260869 103 111.21739130434783 188 81.17391304347825 S282 83.56521739130434 354 117.65217391304347 Q413 109.43478260869566 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 125.30434782608695 103 105.17391304347827 188 79.73913043478261 S282 93.65217391304347 354 119.52173913043478 Q413 105.34782608695652 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 126.47826086956522 103 99.1304347826087 188 78.30434782608695 S282 103.7391304347826 354 121.3913043478261 Q413 101.26086956521739 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 127.65217391304347 103 93.08695652173914 188 76.86956521739131 S282 113.82608695652172 354 123.26086956521739 Q413 97.17391304347827 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 128.82608695652175 103 87.04347826086956 188 75.43478260869566 S282 123.91304347826087 354 125.13043478260869 Q413 93.08695652173913 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C85 130 103 81 188 74 S282 134 354 127 Q413 89 479 98" stroke="#3854ac" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C60 96 91 67 158 89 S259 223 313 115 S402 19 479 98" stroke="#d57140" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C60 96.93333333333334 91 64.33333333333333 158 91 S259 215.46666666666667 313 113.4 S402 22.933333333333334 479 98" stroke="#d57140" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C60 97.86666666666666 91 61.666666666666664 158 93 S259 207.93333333333334 313 111.8 S402 26.866666666666667 479 98" stroke="#d57140" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C60 98.8 91 59 158 95 S259 200.4 313 110.2 S402 30.8 479 98" stroke="#d57140" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C60 99.73333333333333 91 56.333333333333336 158 97 S259 192.86666666666667 313 108.6 S402 34.733333333333334 479 98" stroke="#d57140" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C60 100.66666666666667 91 53.66666666666667 158 99 S259 185.33333333333334 313 107 S402 38.666666666666664 479 98" stroke="#d57140" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C60 101.6 91 51 158 101 S259 177.8 313 105.4 S402 42.6 479 98" stroke="#d57140" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C60 102.53333333333333 91 48.33333333333333 158 103 S259 170.26666666666665 313 103.8 S402 46.53333333333333 479 98" stroke="#d57140" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C60 103.46666666666667 91 45.66666666666667 158 105 S259 162.73333333333335 313 102.2 S402 50.46666666666667 479 98" stroke="#d57140" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C60 104.4 91 43 158 107 S259 155.2 313 100.6 S402 54.4 479 98" stroke="#d57140" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C60 105.33333333333333 91 40.333333333333336 158 109 S259 147.66666666666669 313 99 S402 58.33333333333333 479 98" stroke="#d57140" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C60 106.26666666666667 91 37.66666666666667 158 111 S259 140.13333333333333 313 97.4 S402 62.266666666666666 479 98" stroke="#d57140" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C60 107.2 91 35 158 113 S259 132.6 313 95.8 S402 66.2 479 98" stroke="#d57140" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C60 108.13333333333333 91 32.33333333333333 158 115 S259 125.06666666666666 313 94.2 S402 70.13333333333333 479 98" stroke="#d57140" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C60 109.06666666666666 91 29.666666666666664 158 117 S259 117.53333333333333 313 92.6 S402 74.06666666666666 479 98" stroke="#d57140" stroke-width="1.15" opacity=".82" fill="none"/><path d="M1 101 C60 110 91 27 158 119 S259 110 313 91 S402 78 479 98" stroke="#d57140" stroke-width="1.15" opacity=".82" fill="none"/></svg>
+    </section>
+    <section aria-labelledby="archive">
+      <div class="toolbar">
+        <h2 id="archive">Engagements</h2>
+        <div class="controls">
+          <label class="toggle" id="has-video" hidden><input type="checkbox" id="videos">Recordings only</label>
+          <div class="choice" id="types" hidden>
+            <select id="type" aria-label="Filter by type of event"><option value="">All formats</option></select>
+            <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="m2 2.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+          </div>
+        </div>
+      </div>
+      <div id="entries"><article id="ai-labs"><time datetime="2026-10-27">27 Oct 2026</time><div class="details"><div class="meta"><span class="kind talk"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg>Guest talk</span><span>York CyberSoc</span><span class="runtime"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>48 min</span></div><h3><a href="#ai-labs">What’s going on in the AI labs?</a></h3><p class="summary">What do recent cyber security incidents tell us about rogue AI agents and how to limit the risks they pose?</p></div><div class="right"><a class="action video" href="https://www.youtube.com/watch?v=pPx8RJ79s8I" aria-label="Watch What’s going on in the AI labs? on YouTube"><svg aria-hidden="true" viewBox="0 0 24 18" width="21" height="16"><rect width="24" height="18" rx="5" fill="currentColor"/><path fill="white" d="M10 5v8l6-4z"/></svg>Watch on YouTube</a></div></article><article id="human-ai-teams"><time datetime="2026-10-22">22 Oct 2026</time><div class="details"><div class="meta"><span class="kind talk"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg>Guest talk</span><span>York AI Society</span><span class="runtime"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>51 min</span></div><h3><a href="#human-ai-teams">Human–AI teams – how could AI improve air traffic control?</a></h3><p class="summary">Case studies explore how AI might support controllers and the wider air traffic service.</p></div><div class="right"><a class="action video" href="https://www.youtube.com/watch?v=R38kGpYpnrU" aria-label="Watch Human–AI teams – how could AI improve air traffic control? on YouTube"><svg aria-hidden="true" viewBox="0 0 24 18" width="21" height="16"><rect width="24" height="18" rx="5" fill="currentColor"/><path fill="white" d="M10 5v8l6-4z"/></svg>Watch on YouTube</a></div></article><article id="my-aircraft-or-yours"><time datetime="2026-10-08">8 Oct 2026</time><div class="details"><div class="meta"><span class="kind lightning"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>Lightning talk</span><span>york.pub · University of York</span><span class="runtime"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>11 min</span></div><h3><a href="#my-aircraft-or-yours">My aircraft or yours? Imagining sharing air traffic control with AI</a></h3><p class="summary">How might AI help air traffic controllers meet growing demand for airspace?</p></div><div class="right"><a class="action video" href="https://www.youtube.com/watch?v=QG02TrVyfQM" aria-label="Watch My aircraft or yours? Imagining sharing air traffic control with AI on YouTube"><svg aria-hidden="true" viewBox="0 0 24 18" width="21" height="16"><rect width="24" height="18" rx="5" fill="currentColor"/><path fill="white" d="M10 5v8l6-4z"/></svg>Watch on YouTube</a></div></article><article id="safe-collaboration"><time datetime="2026-09">Sept 2026</time><div class="details"><div class="meta"><span class="kind poster"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h8M8 11h3m2 0h3m-8 4h3m2 0h3"/></svg>Poster briefing</span><span>Centre for Assuring Autonomy Conference</span><span class="runtime"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>8 min</span></div><h3><a href="#safe-collaboration">Safe collaboration with AI in air traffic control</a></h3><p class="summary">A walkthrough of my research poster, which won the conference prize for best poster by a postgraduate researcher.</p></div><div class="right"><a class="action video" href="https://www.youtube.com/watch?v=gQCEJnftpK8" aria-label="Watch Safe collaboration with AI in air traffic control on YouTube"><svg aria-hidden="true" viewBox="0 0 24 18" width="21" height="16"><rect width="24" height="18" rx="5" fill="currentColor"/><path fill="white" d="M10 5v8l6-4z"/></svg>Watch on YouTube</a></div></article><article id="ai-for-business"><time datetime="2026-07-30">30 Jul 2026</time><div class="details"><div class="meta"><span class="kind keynote"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v4H3zM6 13l1 8h10l1-8M9 9V5l5-2m-1 0h3v2h-3z"/></svg>Opening keynote</span><span>York Global Summer Schools</span><span class="runtime"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>51 min</span></div><h3><a href="#ai-for-business">AI for Business Summer School 2026</a></h3></div><div class="right"><a class="action video" href="https://www.youtube.com/watch?v=IIP0FtgSftM" aria-label="Watch AI for Business Summer School 2026 on YouTube"><svg aria-hidden="true" viewBox="0 0 24 18" width="21" height="16"><rect width="24" height="18" rx="5" fill="currentColor"/><path fill="white" d="M10 5v8l6-4z"/></svg>Watch on YouTube</a></div></article><article id="careers-in-cyber-security"><time datetime="2026-03-25">25 Mar 2026</time><div class="details"><div class="meta"><span class="kind panel"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h13v11H9l-5 4v-4H3zM19 8h2v11h-2v3l-4-3H9v-2"/></svg>Panel</span><span>University of York Careers Team</span></div><h3><a href="#careers-in-cyber-security">Careers in cyber security</a></h3><p class="summary">A student Q&amp;A on routes into the profession and how to keep up with developments in the field.</p></div></article><article id="can-ai-be-safe"><time datetime="2026-02-12">12 Feb 2026</time><div class="details"><div class="meta"><span class="kind talk"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg>Guest talk</span><span>York AI Society</span><span class="runtime"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>70 min</span></div><h3><a href="#can-ai-be-safe">Can AI be safe? Deepfakes, disinformation and doom</a></h3><p class="summary">A look at deepfakes in the news, the UK’s regulatory response and the debate over existential risk.</p></div><div class="right"><a class="action video" href="https://www.youtube.com/watch?v=pOT6ny2ciQs" aria-label="Watch Can AI be safe? Deepfakes, disinformation and doom on YouTube"><svg aria-hidden="true" viewBox="0 0 24 18" width="21" height="16"><rect width="24" height="18" rx="5" fill="currentColor"/><path fill="white" d="M10 5v8l6-4z"/></svg>Watch on YouTube</a></div></article><article id="ai-security-and-trust"><time datetime="2025-12-11">11 Dec 2025</time><div class="details"><div class="meta"><span class="kind lightning"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>Lightning talk</span><span>york.pub · University of York</span><span class="runtime"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>12 min</span></div><h3><a href="#ai-security-and-trust">Ignore previous instructions and attend this talk on AI security &amp; trust</a></h3></div><div class="right"><a class="action video" href="https://www.youtube.com/watch?v=a3KrSngKXn8" aria-label="Watch Ignore previous instructions and attend this talk on AI security &amp; trust on YouTube"><svg aria-hidden="true" viewBox="0 0 24 18" width="21" height="16"><rect width="24" height="18" rx="5" fill="currentColor"/><path fill="white" d="M10 5v8l6-4z"/></svg>Watch on YouTube</a></div></article><article id="unconventional-risk"><time datetime="2025-03-12">12 Mar 2025</time><div class="details"><div class="meta"><span class="kind talk"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg>Guest talk</span><span>York CyberSoc</span><span class="runtime"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>62 min</span></div><h3><a href="#unconventional-risk">Unconventional thoughts about risk</a></h3><p class="summary">What can comparing trains and planes, or thinking about how to deter theft, teach us about modelling cyber risk?</p></div><div class="right"><a class="action video" href="https://www.youtube.com/watch?v=qbcBYdtMWj0" aria-label="Watch Unconventional thoughts about risk on YouTube"><svg aria-hidden="true" viewBox="0 0 24 18" width="21" height="16"><rect width="24" height="18" rx="5" fill="currentColor"/><path fill="white" d="M10 5v8l6-4z"/></svg>Watch on YouTube</a></div></article><article id="identity-security"><time datetime="2024-12-10">10 Dec 2024</time><div class="details"><div class="meta"><span class="kind industry"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M9 7V3h6v4M2 12q10 4 20 0M12 12v4"/></svg>Industry talk</span><span>BCS · Information Risk Management and Assurance</span><span class="runtime"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>52 min</span></div><h3><a href="#identity-security">Identity security – beyond fear, uncertainty and doubt</a></h3><p class="summary">How to make the case for identity and access management through better experiences for staff and stronger assurance for organisations.</p><a class="related" href="https://www.bcs.org/events-calendar/2024/december/hybrid-event-identity-security-beyond-fear-uncertainty-and-doubt-irma-sg">Event details</a></div><div class="right"><a class="action video" href="https://www.youtube.com/watch?v=BEFIA3r6Zd8" aria-label="Watch Identity security – beyond fear, uncertainty and doubt on YouTube"><svg aria-hidden="true" viewBox="0 0 24 18" width="21" height="16"><rect width="24" height="18" rx="5" fill="currentColor"/><path fill="white" d="M10 5v8l6-4z"/></svg>Watch on YouTube</a></div></article></div>
+      <div id="empty" hidden><span>No recordings for this format.</span> <button class="clear" id="reset">Show all talks</button></div>
+      <noscript>Enable JavaScript to use the filters and the offline editor.</noscript>
+    </section>
+  </main>
+  <footer class="row"><a href="https://www.youtube.com/playlist?list=PL1_toE67DlrXZu2mt1G-V6eTi9KwraMSB">Full YouTube playlist</a><a href="#top">Back to top</a></footer>
+</div>
+<dialog id="editor" aria-labelledby="heading">
+  <div class="sheet">
+    <div class="row">
+      <h2 id="heading">Edit talks</h2>
+      <button id="close" class="close" aria-label="Close editor"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div id="manager">
+      <p id="intro"></p>
+      <div class="actions"><button class="action" id="new">Add talk</button><button class="action main" id="save">Download index.html</button></div>
+      <p class="notice" id="help"></p>
+      <div id="list" style="margin-top:1rem"></div>
+    </div>
+    <form id="edit" hidden>
+      <label>Title<input name="title" required maxlength="220"></label>
+      <label>Host or event<input name="host" required maxlength="160"></label>
+      <div class="row pair">
+        <label>Month<input name="date" type="month" required min="1900-01" max="2100-12" pattern="(19|20|21)[0-9]{2}-(0[1-9]|1[012])" placeholder="YYYY-MM"></label>
+        <label>Day <span class="muted">(optional)</span><input type="number" name="day" min="1" max="31"></label>
+        <label>Format<select name="kind" id="kind"></select></label>
+      </div>
+      <label>Summary <span class="muted">(optional)</span><textarea name="summary" rows="2" maxlength="450"></textarea></label>
+      <label>YouTube link <span class="muted">(optional)</span><input name="video" type="url" placeholder="https://youtu.be/…"></label>
+      <div class="row pair">
+        <label>Length in minutes <span class="muted">(optional)</span><input type="number" name="minutes" min="1" max="1440"></label>
+        <label>Event URL <span class="muted">(optional)</span><input type="url" name="programme" placeholder="https://…"></label>
+      </div>
+      <p class="notice" id="note"></p>
+      <div class="actions"><button type="button" id="remove" class="remove">Remove</button><button type="button" id="cancel" class="action">Cancel</button><button class="action main" type="submit" id="apply">Apply</button></div>
+    </form>
+  </div>
+</dialog>
+<!-- Edit this file locally in a browser, or change the data and regenerate the static list. -->
+<script id="data" type="application/json">
+[
+  {
+    "id": "ai-labs",
+    "date": "2026-10-27",
+    "kind": "talk",
+    "host": "York CyberSoc",
+    "title": "What’s going on in the AI labs?",
+    "summary": "What do recent cyber security incidents tell us about rogue AI agents and how to limit the risks they pose?",
+    "video": "https://www.youtube.com/watch?v=pPx8RJ79s8I",
+    "minutes": 48,
+    "programme": ""
+  },
+  {
+    "id": "human-ai-teams",
+    "date": "2026-10-22",
+    "kind": "talk",
+    "host": "York AI Society",
+    "title": "Human–AI teams – how could AI improve air traffic control?",
+    "summary": "Case studies explore how AI might support controllers and the wider air traffic service.",
+    "video": "https://www.youtube.com/watch?v=R38kGpYpnrU",
+    "minutes": 51,
+    "programme": ""
+  },
+  {
+    "id": "my-aircraft-or-yours",
+    "date": "2026-10-08",
+    "kind": "lightning",
+    "host": "york.pub · University of York",
+    "title": "My aircraft or yours? Imagining sharing air traffic control with AI",
+    "summary": "How might AI help air traffic controllers meet growing demand for airspace?",
+    "video": "https://www.youtube.com/watch?v=QG02TrVyfQM",
+    "minutes": 11,
+    "programme": ""
+  },
+  {
+    "id": "safe-collaboration",
+    "date": "2026-09",
+    "kind": "poster",
+    "host": "Centre for Assuring Autonomy Conference",
+    "title": "Safe collaboration with AI in air traffic control",
+    "summary": "A walkthrough of my research poster, which won the conference prize for best poster by a postgraduate researcher.",
+    "video": "https://www.youtube.com/watch?v=gQCEJnftpK8",
+    "minutes": 8,
+    "programme": ""
+  },
+  {
+    "id": "ai-for-business",
+    "date": "2026-07-30",
+    "kind": "keynote",
+    "host": "York Global Summer Schools",
+    "title": "AI for Business Summer School 2026",
+    "summary": "",
+    "video": "https://www.youtube.com/watch?v=IIP0FtgSftM",
+    "minutes": 51,
+    "programme": ""
+  },
+  {
+    "id": "careers-in-cyber-security",
+    "date": "2026-03-25",
+    "kind": "panel",
+    "host": "University of York Careers Team",
+    "title": "Careers in cyber security",
+    "summary": "A student Q&A on routes into the profession and how to keep up with developments in the field.",
+    "video": "",
+    "minutes": "",
+    "programme": ""
+  },
+  {
+    "id": "can-ai-be-safe",
+    "date": "2026-02-12",
+    "kind": "talk",
+    "host": "York AI Society",
+    "title": "Can AI be safe? Deepfakes, disinformation and doom",
+    "summary": "A look at deepfakes in the news, the UK’s regulatory response and the debate over existential risk.",
+    "video": "https://www.youtube.com/watch?v=pOT6ny2ciQs",
+    "minutes": 70,
+    "programme": ""
+  },
+  {
+    "id": "ai-security-and-trust",
+    "date": "2025-12-11",
+    "kind": "lightning",
+    "host": "york.pub · University of York",
+    "title": "Ignore previous instructions and attend this talk on AI security & trust",
+    "summary": "",
+    "video": "https://www.youtube.com/watch?v=a3KrSngKXn8",
+    "minutes": 12,
+    "programme": ""
+  },
+  {
+    "id": "unconventional-risk",
+    "date": "2025-03-12",
+    "kind": "talk",
+    "host": "York CyberSoc",
+    "title": "Unconventional thoughts about risk",
+    "summary": "What can comparing trains and planes, or thinking about how to deter theft, teach us about modelling cyber risk?",
+    "video": "https://www.youtube.com/watch?v=qbcBYdtMWj0",
+    "minutes": 62,
+    "programme": ""
+  },
+  {
+    "id": "identity-security",
+    "date": "2024-12-10",
+    "kind": "industry",
+    "host": "BCS · Information Risk Management and Assurance",
+    "title": "Identity security – beyond fear, uncertainty and doubt",
+    "summary": "How to make the case for identity and access management through better experiences for staff and stronger assurance for organisations.",
+    "video": "https://www.youtube.com/watch?v=BEFIA3r6Zd8",
+    "minutes": 52,
+    "programme": "https://www.bcs.org/events-calendar/2024/december/hybrid-event-identity-security-beyond-fear-uncertainty-and-doubt-irma-sg"
+  }
+]
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const formats = {
+  keynote:['Opening keynote','<path d="M3 9h18v4H3zM6 13l1 8h10l1-8M9 9V5l5-2m-1 0h3v2h-3z"/>'],
+  lightning:['Lightning talk','<path d="M14 2 4 14h7l-1 8 10-13h-7z"/>'],
+  poster:['Poster briefing','<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h8M8 11h3m2 0h3m-8 4h3m2 0h3"/>'],
+  industry:['Industry talk','<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M9 7V3h6v4M2 12q10 4 20 0M12 12v4"/>'],
+  research:['Research seminar','<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M6 13l4-5 4 4 4-5"/>'],
+  talk:['Guest talk','<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/>'],
+  panel:['Panel','<path d="M3 3h13v11H9l-5 4v-4H3zM19 8h2v11h-2v3l-4-3H9v-2"/>'],
+  workshop:['Workshop','<path d="M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4"/>'],
+  conference:['Conference','<path d="M3 3h18v12H3zM8 21l4-6 4 6M12 3V1M7 8h10M7 11h5"/>'],
+  other:['Other','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18"/>']
+};
+const play = '<svg aria-hidden="true" viewBox="0 0 24 18" width="21" height="16"><rect width="24" height="18" rx="5" fill="currentColor"/><path fill="white" d="M10 5v8l6-4z"/></svg>';
+const items = JSON.parse($('data').textContent);
+const canEdit = location.protocol === 'file:';
+const base = canEdit ? document.documentElement.cloneNode(true) : null;
+const form = $('edit'), dialog = $('editor');
+let dirty = false, current = null;
+const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const month = d => new Date(d+(d.length===7?'-01':'')+'T12:00:00Z').toLocaleDateString('en-GB',{day:d.length===7?undefined:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const sorted = list => [...list].sort((a,b)=>b.date.localeCompare(a.date));
+function recording(link){
+  if(!link) return '';
+  try{
+    const url=new URL(link);
+    if(!['https:','http:'].includes(url.protocol) || url.username || url.password || url.port) return '';
+    const host=url.hostname.replace(/^(www\.|m\.)/,'');
+    const [,part,clip] = url.pathname.split('/');
+    const id=host==='youtu.be' ? part : host==='youtube.com' ?
+      (part==='watch'?url.searchParams.get('v'):['shorts','embed','live'].includes(part)?clip:'') : '';
+    if(!id || !/^[a-z0-9_-]{11}$/i.test(id))return '';
+    const t = url.searchParams.get('t') || url.searchParams.get('start') || '';
+    return 'https://www.youtube.com/watch?v='+id+(/^[0-9hms]{1,20}$/.test(t)?'&t='+t:'');
+  }catch{return ''}
+}
+function art(){
+  // Three woven contours, drawn locally so there are no external image requests.
+  let lines='';
+  for(const [n,c] of ['#167e82','#3854ac','#d57140'].entries()){
+    const count = [26,24,16][n];
+    for(let i=0;i<count;i++){
+      const t = i/(count-1);
+      const d = [
+        'M1 101 C85 '+(104-t*23)+' 86 '+(-57+170*t)+' 179 '+(78+t*45)+' S307 '+(196-t*243)+' 380 '+(88+t*16)+' Q431 '+(132-51*t)+' 479 98',
+        'M1 101 C85 '+(103+t*27)+' 103 '+(220-t*139)+' 188 '+(107-33*t)+' S282 '+(-98+t*232)+' 354 '+(84+t*43)+' Q413 '+(183-94*t)+' 479 98',
+        'M1 101 C60 '+(96+t*14)+' 91 '+(67-t*40)+' 158 '+(89+t*30)+' S259 '+(223-t*113)+' 313 '+(115-t*24)+' S402 '+(19+t*59)+' 479 98'
+      ][n];
+      lines+='<path d="'+d+'" stroke="'+c+'" stroke-width="1.15" opacity=".82" fill="none"/>';
+    }
+  }
+  $('sound').innerHTML=lines;
+}
+function programme(value){
+  if(!value)return '';
+  try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}
+}
+function card(item){
+  const [label,icon]=formats[item.kind];
+  const href=recording(item.video);
+  let action='';
+  if(href) action='<a class="action video" href="'+esc(href)+'" aria-label="Watch '+esc(item.title)+' on YouTube">'+play+'Watch on YouTube</a>';
+  const eventLink=programme(item.programme);
+  const more=eventLink?'<a class="related" href="'+esc(eventLink)+'">Event details</a>':'';
+  const length=href && item.minutes?'<span class="runtime"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>'+esc(item.minutes)+' min</span>':'';
+  return '<article id="'+esc(item.id)+'"><time datetime="'+esc(item.date)+'">'+month(item.date)+'</time>'+
+    '<div class="details"><div class="meta"><span class="kind '+esc(item.kind)+'"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icon+'</svg>'+label+'</span>'+
+    '<span>'+esc(item.host)+'</span>'+length+'</div><h3><a href="#'+esc(item.id)+'">'+esc(item.title)+'</a></h3>'+
+    (item.summary?'<p class="summary">'+esc(item.summary)+'</p>':'')+more+'</div>'+
+    (action?'<div class="right">'+action+'</div>':'')+'</article>';
+}
+function render(){
+  const hasVideo=items.some(x=>recording(x.video));
+  $('local').hidden=!canEdit;
+  $('state').textContent=dirty?'Unsaved changes':'Local copy';
+  $('has-video').hidden=!hasVideo;
+  if(!hasVideo)$('videos').checked=false;
+  const choices=[...new Set(items.map(x=>x.kind))].sort();
+  const chosen=$('type').value;
+  $('type').length=1;
+  for(const k of choices)$('type').add(new Option(formats[k][0],k));
+  $('types').hidden=choices.length<2;
+  if(choices.includes(chosen) && choices.length>1)$('type').value=chosen;
+  const visible=sorted(items).filter(x=>(!$('videos').checked||recording(x.video))&&(!$('type').value||x.kind===$('type').value));
+  $('entries').innerHTML=visible.map(card).join('');
+  $('empty').hidden=visible.length>0;
+  $('empty').firstElementChild.textContent=items.length?'No recordings for this format.':'Add an engagement using Edit talks.';
+  $('reset').hidden=!items.length;
+}
+function resetList(){
+  $('videos').checked=false;
+  $('type').value='';
+  render();
+}
+function manage(){
+  const confirmed=items.length;
+  $('manager').hidden=false;
+  form.hidden=true;
+  $('heading').textContent='Edit talks';
+  $('intro').textContent='Download a copy to keep your changes. To update the public page, upload that copy to your host.';
+  $('list').innerHTML=sorted(items).map(x=>'<div class="row editline"><div><span>'+month(x.date)+'</span>'+esc(x.title)+'</div><button data-edit="'+esc(x.id)+'">Edit</button></div>').join('');
+  $('list').querySelectorAll('button').forEach(b=>b.onclick=()=>edit(items.find(x=>x.id===b.dataset.edit)));
+  $('save').hidden=!confirmed;
+  $('help').textContent=confirmed?
+    'The download will include '+confirmed+(confirmed===1?' entry.':' entries.')+' Open it from disk to edit it again. The editor stays hidden on the hosted site.':
+    'Add a talk to enable the download. Changes stay in this window until you download a copy.';
+  if(!dialog.open)dialog.showModal();
+  dialog.scrollTop=0;
+}
+function edit(item){
+  current=item;
+  $('manager').hidden=true;
+  form.hidden=false;
+  $('heading').textContent=item?'Edit talk':'Add talk';
+  form.reset();
+  const fields=form.elements;
+  for(const name of ['title','host','date','day','kind','summary','video','minutes','programme']){
+    if(name==='date')fields.date.value=item?.date.slice(0,7)??'';
+    else if(name==='day')fields.day.value=item?.date.slice(8)??'';
+    else fields.namedItem(name).value=String(item?.[name]??(name==='kind'?'talk':''));
+    fields.namedItem(name).setCustomValidity('');
+  }
+  $('remove').hidden=!item;
+  $('remove').textContent='Remove';
+  $('apply').textContent='Apply';
+  $('note').textContent='You can leave the recording blank. Timestamped YouTube links also work.';
+  if(!dialog.open)dialog.showModal();
+  dialog.scrollTop=0;
+  fields.namedItem('title').focus();
+}
+function changed(){
+  dirty=true;
+  resetList();
+  manage();
+}
+function download(){
+  const live=sorted(items);
+  if(!live.length)return;
+  const copy=base.cloneNode(true);
+  copy.querySelector('#data').textContent=JSON.stringify(live,null,2).replaceAll('<','\\u003c');
+  copy.querySelector('#entries').innerHTML=live.map(card).join('');
+  copy.querySelector('#sound').innerHTML=$('sound').innerHTML;
+  copy.querySelector('#types').hidden=true;
+  copy.querySelector('#local').hidden=true;
+  const url=URL.createObjectURL(new Blob(['<!doctype html>\n',copy.outerHTML],{type:'text/html;charset=utf-8'}));
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='index.html';
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  dirty=false;
+  render();
+  $('help').textContent='Check your downloads for index.html. Reopen the downloaded copy from disk to make future edits.';
+}
+if(canEdit){
+  for(const [k,f] of Object.entries(formats))$('kind').add(new Option(f[0],k));
+  $('manage').onclick=manage;
+  $('close').onclick=()=>dialog.close();
+  $('cancel').onclick=manage;
+  $('new').onclick=()=>edit(null);
+  $('save').onclick=download;
+  $('remove').onclick=()=>{
+    if($('remove').textContent==='Remove'){$('remove').textContent='Confirm removal';return}
+    items.splice(items.indexOf(current),1);
+    changed();
+  };
+  form.oninput=e=>{e.target.setCustomValidity('');form.elements.day.setCustomValidity('');$('remove').textContent='Remove'};
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const x=Object.fromEntries(Array.from(new FormData(form),([key,v])=>[key,v.trim()]));
+    for(const key of ['title','host','date','video']){
+      let error='';
+      if(key!=='video' && !x[key])error='Please fill in this field.';
+      if(key==='video' && x.video && !recording(x.video))error='Enter a YouTube video link, or leave this field blank.';
+      if(key==='date' && !/^(19|20|21)\d\d-(0[1-9]|1[012])$/.test(x.date))error='Use a month and year, for example 2026-03.';
+      if(error){form.elements.namedItem(key).setCustomValidity(error);form.reportValidity();return}
+    }
+    if(x.day){
+      const full=x.date+'-'+x.day.padStart(2,'0');
+      const value=new Date(full+'T12:00:00Z');
+      if(isNaN(value.getTime()) || value.toISOString().slice(0,10)!==full){
+        form.elements.day.setCustomValidity('Check the day for this month.');form.reportValidity();return;
+      }
+      x.date=full;
+    }
+    delete x.day;
+    if(x.programme&&!programme(x.programme)){
+      form.elements.programme.setCustomValidity('Enter an https:// event link.');form.reportValidity();return;
+    }
+    x.programme=programme(x.programme);
+    x.video=recording(x.video);
+    if(current){x.id=current.id;items[items.indexOf(current)]=x}
+    else{
+      const stem='talk-'+x.date+'-'+(x.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,45).replace(/-+$/,'')||'event');
+      x.id=stem;
+      let i=2;
+      while(items.some(t=>t.id===x.id))x.id=stem+'-'+i++;
+      items.push(x);
+    }
+    changed();
+  };
+  addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+}
+$('type').onchange=render;
+$('videos').onchange=render;
+$('reset').onclick=resetList;
+art();
+render();
+</script>
+</body>
+</html>
